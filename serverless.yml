@@ -1,0 +1,21 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: swarnajit26
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: email-service
+provider:
+  name: aws       # keep this, serverless needs it
+  runtime: python3.11
+
+plugins:
+  - serverless-offline
+
+functions:
+  sendEmail:
+    handler: handler.send_email
+    events:
+      - http:
+          path: send-email
+          method: post
+          cors: true
+
+

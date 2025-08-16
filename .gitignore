@@ -1,0 +1,4 @@
+node_modules
+.serverless
+# Ignore virtual environment
+.venv/
